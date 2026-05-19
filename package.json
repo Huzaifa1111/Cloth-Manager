@@ -9,11 +9,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:electron": "vite build --mode electron",
     "preview": "vite preview",
     "electron:dev": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && electron .\"",
-    "electron:build": "npm run build && electron-builder --win",
-    "electron:build:portable": "npm run build && electron-builder --win portable",
-    "electron:build:nsis": "npm run build && electron-builder --win nsis",
+    "electron:build": "npm run build:electron && electron-builder --win",
+    "electron:build:portable": "npm run build:electron && electron-builder --win portable",
+    "electron:build:nsis": "npm run build:electron && electron-builder --win nsis",
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
