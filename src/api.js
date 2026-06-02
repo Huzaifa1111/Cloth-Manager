@@ -99,6 +99,8 @@ const api = {
       const newSale = {
         stock_id: stock.id,
         stock_name: stock.name,
+        stock_category: stock.category,
+        purchase_price_per_piece: stock.purchase_price,
         quantity_sold: qty_sold,
         sale_price_per_piece: actual_price,
         total_sale_price: total_sale,

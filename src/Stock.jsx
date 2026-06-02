@@ -861,16 +861,16 @@ function Stock() {
                 <tbody className={`divide-y ${isDark ? 'divide-gray-700' : 'divide-gray-200'}`}>
                   {paidSales.map((sale) => (
                     <tr key={sale.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
-                      <td className={`px-8 py-5 text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>{sale.created_at.split(' ')[0]}</td>
+                      <td className={`px-8 py-5 text-sm ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>{(sale.created_at || '').split('T')[0]}</td>
                       <td className={`px-8 py-5 font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>{sale.customer_name || 'N/A'}</td>
-                      <td className={`px-8 py-5 font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>{sale.stock_name}</td>
+                      <td className={`px-8 py-5 font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>{sale.stock_name || '—'}</td>
                       <td className="px-8 py-5">
-                        <span className={`px-3 py-1 rounded-full text-xs font-semibold ${isDark ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-600'}`}>{sale.stock_category}</span>
+                        <span className={`px-3 py-1 rounded-full text-xs font-semibold ${isDark ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-600'}`}>{sale.stock_category || '—'}</span>
                       </td>
                       <td className={`px-8 py-5 text-center ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>{sale.quantity_sold}</td>
-                      <td className={`px-8 py-5 ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>Rs. {sale.purchase_price.toLocaleString()}</td>
-                      <td className={`px-8 py-5 font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>Rs. {sale.sale_price_per_piece.toLocaleString()}</td>
-                      <td className={`px-8 py-5 font-bold ${sale.profit >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>Rs. {sale.profit.toLocaleString()}</td>
+                      <td className={`px-8 py-5 ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>Rs. {(sale.purchase_price_per_piece || 0).toLocaleString()}</td>
+                      <td className={`px-8 py-5 font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>Rs. {(sale.sale_price_per_piece || 0).toLocaleString()}</td>
+                      <td className={`px-8 py-5 font-bold ${(sale.profit || 0) >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>Rs. {(sale.profit || 0).toLocaleString()}</td>
                       <td className="px-8 py-5 text-center">
                         <button
                           onClick={() => handleDeleteSale(sale.id)}
