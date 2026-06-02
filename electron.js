@@ -239,14 +239,13 @@ function stopFlaskServer() {
 app.whenReady().then(async () => {
   createSplashWindow()
 
-  try {
-    await startFlaskServer()
-    createWindow()
-  } catch (err) {
+  // Start Flask server asynchronously in the background so it doesn't block the UI launch
+  startFlaskServer().catch((err) => {
     console.error('Failed to start backend:', err)
-    // Still try to create window
-    createWindow()
-  }
+  })
+
+  // Open the main window immediately
+  createWindow()
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
